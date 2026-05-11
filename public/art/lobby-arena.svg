@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+  <defs>
+    <radialGradient id="lsky" cx="50%" cy="100%" r="80%">
+      <stop offset="0%" stop-color="#2a1e0a"></stop>
+      <stop offset="60%" stop-color="#120e06"></stop>
+      <stop offset="100%" stop-color="#080604"></stop>
+    </radialGradient>
+    <radialGradient id="ltorch1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffaa20" stop-opacity="0.6"></stop>
+      <stop offset="100%" stop-color="#ff6010" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="ltorch2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffaa20" stop-opacity="0.5"></stop>
+      <stop offset="100%" stop-color="#ff6010" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="lground" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#2a2010"></stop>
+      <stop offset="100%" stop-color="#100c06"></stop>
+    </radialGradient>
+    <linearGradient id="lstone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2a2416"></stop>
+      <stop offset="50%" stop-color="#3a3220"></stop>
+      <stop offset="100%" stop-color="#2a2416"></stop>
+    </linearGradient>
+    <filter id="lblur"><feGaussianBlur stdDeviation="12"></feGaussianBlur></filter>
+    <filter id="lblur2"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+  </defs>
+
+  
+  <rect width="1200" height="500" fill="url(#lsky)"></rect>
+
+  
+  <ellipse cx="600" cy="500" rx="450" ry="280" fill="rgba(201,168,76,0.04)" filter="url(#lblur)"></ellipse>
+
+  
+  <g opacity="0.25" fill="#1a1608">
+    <rect x="80" y="100" width="28" height="400"></rect>
+    <rect x="150" y="140" width="22" height="360"></rect>
+    <rect x="1050" y="100" width="28" height="400"></rect>
+    <rect x="1028" y="140" width="22" height="360"></rect>
+  </g>
+
+  
+  <path d="M150,500 L150,200 Q150,60 600,60 Q1050,60 1050,200 L1050,500" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.2"></path>
+  
+  <path d="M200,500 L200,220 Q200,100 600,100 Q1000,100 1000,220 L1000,500" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.15"></path>
+
+  
+  
+  <rect x="230" y="180" width="60" height="320" fill="url(#lstone)" stroke="#C9A84C" stroke-width="0.8" opacity="0.8"></rect>
+  <rect x="234" y="184" width="52" height="312" fill="none" stroke="#2a2010" stroke-width="0.5" opacity="0.4"></rect>
+  
+  <line x1="248" y1="184" x2="248" y2="496" stroke="#C9A84C" stroke-width="0.3" opacity="0.2"></line>
+  <line x1="260" y1="184" x2="260" y2="496" stroke="#C9A84C" stroke-width="0.3" opacity="0.2"></line>
+  <line x1="272" y1="184" x2="272" y2="496" stroke="#C9A84C" stroke-width="0.3" opacity="0.2"></line>
+
+  
+  <rect x="910" y="180" width="60" height="320" fill="url(#lstone)" stroke="#C9A84C" stroke-width="0.8" opacity="0.8"></rect>
+  <line x1="924" y1="184" x2="924" y2="496" stroke="#C9A84C" stroke-width="0.3" opacity="0.2"></line>
+  <line x1="936" y1="184" x2="936" y2="496" stroke="#C9A84C" stroke-width="0.3" opacity="0.2"></line>
+  <line x1="948" y1="184" x2="948" y2="496" stroke="#C9A84C" stroke-width="0.3" opacity="0.2"></line>
+
+  
+  
+  <path d="M230,180 Q230,80 600,60 Q970,80 970,180 L940,180 Q940,100 600,80 Q260,100 260,180 Z" fill="url(#lstone)" stroke="#C9A84C" stroke-width="1" opacity="0.85"></path>
+  
+  <g stroke="#C9A84C" stroke-width="0.5" opacity="0.3" fill="none">
+    <path d="M310,175 Q330,90 400,68"></path>
+    <path d="M390,145 Q440,78 510,64"></path>
+    <path d="M480,128 Q530,70 600,62"></path>
+    <path d="M720,145 Q760,78 690,64"></path>
+    <path d="M810,175 Q780,90 710,68"></path>
+    <path d="M890,175 Q870,90 800,68"></path>
+  </g>
+
+  
+  <rect x="220" y="172" width="80" height="12" rx="2" fill="#3a3220" stroke="#C9A84C" stroke-width="1" opacity="0.9"></rect>
+  <rect x="900" y="172" width="80" height="12" rx="2" fill="#3a3220" stroke="#C9A84C" stroke-width="1" opacity="0.9"></rect>
+  
+  <path d="M222,174 Q228,168 236,172" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"></path>
+  <path d="M288,174 Q294,168 300,172" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"></path>
+  <path d="M902,174 Q908,168 916,172" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"></path>
+  <path d="M968,174 Q974,168 980,172" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"></path>
+
+  
+  <rect x="205" y="220" width="18" height="6" rx="1" fill="#3a2010" stroke="#C9A84C" stroke-width="0.8"></rect>
+  <rect x="209" y="190" width="10" height="32" rx="1" fill="#2a1808" stroke="#C9A84C" stroke-width="0.7"></rect>
+  
+  <ellipse cx="214" cy="185" rx="22" ry="28" fill="url(#ltorch1)" filter="url(#lblur2)"></ellipse>
+  <path d="M210,192 Q214,175 218,192 Q220,183 218,176 Q214,168 210,176 Q208,183 210,192 Z" fill="#ffaa20" opacity="0.9"></path>
+  <path d="M211,190 Q214,178 217,190 Q218,183 214,173 Q210,183 211,190 Z" fill="#ffe080" opacity="0.7"></path>
+
+  
+  <rect x="977" y="220" width="18" height="6" rx="1" fill="#3a2010" stroke="#C9A84C" stroke-width="0.8"></rect>
+  <rect x="981" y="190" width="10" height="32" rx="1" fill="#2a1808" stroke="#C9A84C" stroke-width="0.7"></rect>
+  
+  <ellipse cx="986" cy="185" rx="22" ry="28" fill="url(#ltorch2)" filter="url(#lblur2)"></ellipse>
+  <path d="M982,192 Q986,175 990,192 Q992,183 990,176 Q986,168 982,176 Q980,183 982,192 Z" fill="#ffaa20" opacity="0.9"></path>
+  <path d="M983,190 Q986,178 989,190 Q990,183 986,173 Q982,183 983,190 Z" fill="#ffe080" opacity="0.7"></path>
+
+  
+  <rect x="0" y="440" width="1200" height="60" fill="url(#lground)"></rect>
+  
+  <g stroke="#C9A84C" stroke-width="0.4" opacity="0.15" fill="none">
+    <line x1="0" y1="450" x2="1200" y2="450"></line>
+    <line x1="0" y1="460" x2="1200" y2="460"></line>
+    <line x1="0" y1="470" x2="1200" y2="470"></line>
+    <line x1="100" y1="440" x2="100" y2="500"></line>
+    <line x1="250" y1="440" x2="250" y2="500"></line>
+    <line x1="400" y1="440" x2="400" y2="500"></line>
+    <line x1="550" y1="440" x2="550" y2="500"></line>
+    <line x1="650" y1="440" x2="650" y2="500"></line>
+    <line x1="800" y1="440" x2="800" y2="500"></line>
+    <line x1="950" y1="440" x2="950" y2="500"></line>
+    <line x1="1100" y1="440" x2="1100" y2="500"></line>
+  </g>
+
+  
+  <g fill="#C9A84C" opacity="0.3">
+    <circle cx="100" cy="60" r="1"></circle>
+    <circle cx="180" cy="30" r="0.8"></circle>
+    <circle cx="320" cy="20" r="1"></circle>
+    <circle cx="450" cy="40" r="0.8"></circle>
+    <circle cx="600" cy="15" r="1.2"></circle>
+    <circle cx="740" cy="25" r="0.8"></circle>
+    <circle cx="870" cy="18" r="1"></circle>
+    <circle cx="1020" cy="45" r="0.8"></circle>
+    <circle cx="1100" cy="28" r="1"></circle>
+  </g>
+
+  
+  <line x1="0" y1="440" x2="1200" y2="440" stroke="#C9A84C" stroke-width="1" opacity="0.4"></line>
+</svg>

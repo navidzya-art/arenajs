@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130">
+  <defs>
+    <radialGradient id="pbg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1a1028"></stop>
+      <stop offset="100%" stop-color="#080608"></stop>
+    </radialGradient>
+    <radialGradient id="pglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8a5ab0" stop-opacity="0.5"></stop>
+      <stop offset="100%" stop-color="#8a5ab0" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="pupilfill" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d0a830"></stop>
+      <stop offset="100%" stop-color="#8a6820"></stop>
+    </radialGradient>
+    <filter id="pblur"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+    <filter id="pblur2"><feGaussianBlur stdDeviation="1.5"></feGaussianBlur></filter>
+  </defs>
+
+  <rect width="220" height="130" fill="url(#pbg)"></rect>
+  <ellipse cx="110" cy="60" rx="80" ry="55" fill="url(#pglow)" filter="url(#pblur)"></ellipse>
+
+  
+  <g opacity="0.25" stroke="#C9A84C" stroke-width="0.8">
+    <line x1="110" y1="60" x2="110" y2="4"></line>
+    <line x1="110" y1="60" x2="110" y2="116"></line>
+    <line x1="110" y1="60" x2="54" y2="60"></line>
+    <line x1="110" y1="60" x2="166" y2="60"></line>
+    <line x1="110" y1="60" x2="70" y2="20"></line>
+    <line x1="110" y1="60" x2="150" y2="20"></line>
+    <line x1="110" y1="60" x2="70" y2="100"></line>
+    <line x1="110" y1="60" x2="150" y2="100"></line>
+    <line x1="110" y1="60" x2="86" y2="12"></line>
+    <line x1="110" y1="60" x2="134" y2="12"></line>
+    <line x1="110" y1="60" x2="86" y2="108"></line>
+    <line x1="110" y1="60" x2="134" y2="108"></line>
+  </g>
+
+  
+  <path d="M42,60 Q76,20 110,18 Q144,20 178,60 Q144,100 110,102 Q76,100 42,60 Z" fill="#120e1e" stroke="#C9A84C" stroke-width="1.8"></path>
+  
+  <ellipse cx="110" cy="60" rx="28" ry="28" fill="#1a1430" stroke="#C9A84C" stroke-width="1"></ellipse>
+  
+  <ellipse cx="110" cy="60" rx="24" ry="24" fill="none" stroke="#8a5ab0" stroke-width="0.8" opacity="0.6"></ellipse>
+  <ellipse cx="110" cy="60" rx="18" ry="18" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.5"></ellipse>
+  
+  <ellipse cx="110" cy="60" rx="22" ry="22" fill="url(#pupilfill)" opacity="0.25"></ellipse>
+  
+  <ellipse cx="110" cy="60" rx="10" ry="10" fill="#0a0808"></ellipse>
+  <ellipse cx="110" cy="60" rx="8" ry="8" fill="#120a0a" stroke="#8a5ab0" stroke-width="0.8"></ellipse>
+  
+  <ellipse cx="105" cy="55" rx="3" ry="2" fill="white" opacity="0.3"></ellipse>
+
+  
+  <path d="M110,88 L100,110 L110,104 L120,110 Z" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.6"></path>
+  
+  <path d="M55,52 Q76,30 110,28 Q144,30 165,52" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"></path>
+
+  
+  <g opacity="0.35" fill="#8a5ab0">
+    <circle cx="28" cy="30" r="1.5"></circle>
+    <circle cx="20" cy="42" r="1"></circle>
+    <circle cx="14" cy="60" r="1.5"></circle>
+    <circle cx="192" cy="30" r="1.5"></circle>
+    <circle cx="200" cy="42" r="1"></circle>
+    <circle cx="206" cy="60" r="1.5"></circle>
+    <circle cx="192" cy="90" r="1.5"></circle>
+    <circle cx="28" cy="90" r="1.5"></circle>
+  </g>
+
+  
+  <line x1="4" y1="4" x2="14" y2="4" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="4" y1="4" x2="4" y2="14" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="4" x2="206" y2="4" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="4" x2="216" y2="14" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="4" y1="126" x2="14" y2="126" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="4" y1="126" x2="4" y2="116" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="126" x2="206" y2="126" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="126" x2="216" y2="116" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="dbg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#200808"></stop>
+      <stop offset="100%" stop-color="#060404"></stop>
+    </radialGradient>
+    <radialGradient id="dglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C0392B" stop-opacity="0.4"></stop>
+      <stop offset="100%" stop-color="#C0392B" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id="dblur"><feGaussianBlur stdDeviation="8"></feGaussianBlur></filter>
+    <filter id="dblur2"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+    <linearGradient id="dsteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a7060"></stop>
+      <stop offset="50%" stop-color="#6a5040"></stop>
+      <stop offset="100%" stop-color="#3a2820"></stop>
+    </linearGradient>
+    <linearGradient id="dblood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C0392B"></stop>
+      <stop offset="100%" stop-color="#6a1010"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#dbg)"></rect>
+  <ellipse cx="200" cy="180" rx="160" ry="110" fill="url(#dglow)" filter="url(#dblur)"></ellipse>
+
+  
+  <g stroke="#C0392B" stroke-width="0.5" opacity="0.08">
+    <line x1="200" y1="160" x2="200" y2="20"></line>
+    <line x1="200" y1="160" x2="340" y2="80"></line>
+    <line x1="200" y1="160" x2="380" y2="190"></line>
+    <line x1="200" y1="160" x2="60" y2="80"></line>
+    <line x1="200" y1="160" x2="20" y2="190"></line>
+    <line x1="200" y1="160" x2="130" y2="20"></line>
+    <line x1="200" y1="160" x2="270" y2="20"></line>
+  </g>
+
+  
+  <path d="M180,240 L155,120 L168,114 L194,234 Z" fill="url(#dsteel)" stroke="#5a4030" stroke-width="1"></path>
+  
+  <line x1="156" y1="120" x2="181" y2="238" stroke="#9a8070" stroke-width="0.8" opacity="0.4"></line>
+  
+  <path d="M160,178 L172,168 L168,158 L180,148" fill="none" stroke="#2a1a10" stroke-width="2"></path>
+
+  
+  <path d="M194,234 L170,250 L176,260 L206,246 Z" fill="url(#dsteel)" stroke="#5a4030" stroke-width="1"></path>
+  
+  <path d="M195,236 L202,244 L198,250" fill="none" stroke="#2a1a10" stroke-width="1.5"></path>
+
+  
+  <path d="M158,172 L165,157 L215,175 L208,190 Z" fill="#4a3824" stroke="#C9A84C" stroke-width="1"></path>
+  
+  <line x1="162" y1="164" x2="211" y2="182" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"></line>
+  
+  <ellipse cx="186" cy="174" rx="6" ry="4" fill="#C0392B" stroke="#C9A84C" stroke-width="0.8"></ellipse>
+
+  
+  <path d="M208,190 L220,240 L230,238 L218,188 Z" fill="#3a2010" stroke="#C9A84C" stroke-width="0.8"></path>
+  
+  <line x1="209" y1="197" x2="219" y2="196" stroke="#C9A84C" stroke-width="0.7" opacity="0.5"></line>
+  <line x1="211" y1="205" x2="221" y2="204" stroke="#C9A84C" stroke-width="0.7" opacity="0.5"></line>
+  <line x1="213" y1="213" x2="223" y2="212" stroke="#C9A84C" stroke-width="0.7" opacity="0.5"></line>
+  <line x1="215" y1="221" x2="225" y2="220" stroke="#C9A84C" stroke-width="0.7" opacity="0.5"></line>
+  <line x1="217" y1="229" x2="227" y2="228" stroke="#C9A84C" stroke-width="0.7" opacity="0.5"></line>
+  
+  <ellipse cx="225" cy="240" rx="8" ry="5" fill="#3a2810" stroke="#C9A84C" stroke-width="1"></ellipse>
+
+  
+  <path d="M164,172 Q162,185 165,195 Q167,200 164,210" fill="none" stroke="url(#dblood)" stroke-width="2.5" stroke-linecap="round"></path>
+  <ellipse cx="163" cy="214" rx="3" ry="4" fill="#C0392B" opacity="0.8"></ellipse>
+  <path d="M172,178 Q170,192 173,204" fill="none" stroke="url(#dblood)" stroke-width="2" stroke-linecap="round"></path>
+  <ellipse cx="172" cy="207" rx="2.5" ry="3" fill="#C0392B" opacity="0.7"></ellipse>
+  
+  <ellipse cx="170" cy="255" rx="35" ry="8" fill="#6a1010" opacity="0.5" filter="url(#dblur2)"></ellipse>
+
+  
+  <line x1="148" y1="162" x2="136" y2="155" stroke="#8a7060" stroke-width="1.5" opacity="0.6" stroke-linecap="round"></line>
+  <line x1="150" y1="168" x2="135" y2="168" stroke="#8a7060" stroke-width="1" opacity="0.4" stroke-linecap="round"></line>
+  <line x1="152" y1="174" x2="138" y2="178" stroke="#8a7060" stroke-width="1" opacity="0.4" stroke-linecap="round"></line>
+
+  
+  <path d="M130,260 Q160,252 200,258 Q230,260 260,256" fill="none" stroke="#C0392B" stroke-width="0.6" opacity="0.2"></path>
+  <path d="M155,270 Q175,262 200,266 Q220,268 240,264" fill="none" stroke="#C0392B" stroke-width="0.4" opacity="0.15"></path>
+
+  
+  <rect x="80" y="265" width="240" height="25" rx="2" fill="rgba(0,0,0,0.5)"></rect>
+  <line x1="80" y1="265" x2="320" y2="265" stroke="#C0392B" stroke-width="0.8" opacity="0.5"></line>
+</svg>

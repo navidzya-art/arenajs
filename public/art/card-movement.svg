@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130">
+  <defs>
+    <radialGradient id="mbg" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#0e1a10"></stop>
+      <stop offset="100%" stop-color="#080c08"></stop>
+    </radialGradient>
+    <radialGradient id="mglow" cx="55%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#4a8c5a" stop-opacity="0.45"></stop>
+      <stop offset="100%" stop-color="#4a8c5a" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id="mblur"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+    <linearGradient id="mleather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a3a18"></stop>
+      <stop offset="100%" stop-color="#3a2410"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="220" height="130" fill="url(#mbg)"></rect>
+  <ellipse cx="118" cy="80" rx="70" ry="45" fill="url(#mglow)" filter="url(#mblur)"></ellipse>
+
+  
+  <line x1="10" y1="50" x2="80" y2="58" stroke="#4a8c5a" stroke-width="1" opacity="0.3"></line>
+  <line x1="5" y1="62" x2="75" y2="65" stroke="#4a8c5a" stroke-width="1.5" opacity="0.4"></line>
+  <line x1="8" y1="74" x2="78" y2="72" stroke="#4a8c5a" stroke-width="1" opacity="0.3"></line>
+  <line x1="12" y1="85" x2="82" y2="80" stroke="#4a8c5a" stroke-width="0.7" opacity="0.2"></line>
+
+  
+  <ellipse cx="128" cy="110" rx="42" ry="9" fill="#2a1e10" stroke="#C9A84C" stroke-width="1"></ellipse>
+  
+  <path d="M88,110 L88,72 Q88,58 100,55 L130,55 Q142,55 148,65 L148,95 Q148,110 128,110 Z" fill="url(#mleather)" stroke="#C9A84C" stroke-width="1.5"></path>
+  
+  <path d="M148,95 Q155,98 162,108 Q150,115 128,110 L148,95 Z" fill="#3a2810" stroke="#C9A84C" stroke-width="1"></path>
+  
+  <path d="M100,58 L100,108" stroke="#C9A84C" stroke-width="0.5" opacity="0.3" stroke-dasharray="3 4"></path>
+  
+  <circle cx="106" cy="68" r="2" fill="#1a1208" stroke="#C9A84C" stroke-width="0.8"></circle>
+  <circle cx="118" cy="66" r="2" fill="#1a1208" stroke="#C9A84C" stroke-width="0.8"></circle>
+  <circle cx="130" cy="66" r="2" fill="#1a1208" stroke="#C9A84C" stroke-width="0.8"></circle>
+  <circle cx="106" cy="78" r="2" fill="#1a1208" stroke="#C9A84C" stroke-width="0.8"></circle>
+  <circle cx="118" cy="77" r="2" fill="#1a1208" stroke="#C9A84C" stroke-width="0.8"></circle>
+  <circle cx="130" cy="77" r="2" fill="#1a1208" stroke="#C9A84C" stroke-width="0.8"></circle>
+  
+  <line x1="106" y1="68" x2="118" y2="66" stroke="#e8c870" stroke-width="0.7" opacity="0.5"></line>
+  <line x1="118" y1="66" x2="130" y2="66" stroke="#e8c870" stroke-width="0.7" opacity="0.5"></line>
+  <line x1="106" y1="78" x2="118" y2="77" stroke="#e8c870" stroke-width="0.7" opacity="0.5"></line>
+  <line x1="118" y1="77" x2="130" y2="77" stroke="#e8c870" stroke-width="0.7" opacity="0.5"></line>
+
+  
+  <path d="M88,72 Q60,55 42,38 Q55,50 65,62 Q50,48 38,28 Q55,45 72,60 Q58,42 50,18 Q68,42 80,62" fill="none" stroke="#e8c870" stroke-width="1.2" opacity="0.7" stroke-linecap="round"></path>
+  
+  <path d="M148,70 Q172,52 192,34 Q182,46 172,58 Q185,44 198,24 Q184,42 168,56 Q178,38 188,14 Q172,38 158,60" fill="none" stroke="#e8c870" stroke-width="1.2" opacity="0.7" stroke-linecap="round"></path>
+
+  
+  <rect x="88" y="90" width="60" height="7" rx="2" fill="#2a1e10" stroke="#C9A84C" stroke-width="0.8"></rect>
+  
+  <rect x="113" y="89" width="10" height="9" rx="1" fill="#1a1208" stroke="#C9A84C" stroke-width="1"></rect>
+  <line x1="118" y1="89" x2="118" y2="98" stroke="#C9A84C" stroke-width="0.8"></line>
+
+  
+  <line x1="4" y1="4" x2="14" y2="4" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="4" y1="4" x2="4" y2="14" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="4" x2="206" y2="4" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="4" x2="216" y2="14" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="4" y1="126" x2="14" y2="126" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="4" y1="126" x2="4" y2="116" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="126" x2="206" y2="126" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+  <line x1="216" y1="126" x2="216" y2="116" stroke="#C9A84C" stroke-width="0.8" opacity="0.3"></line>
+</svg>

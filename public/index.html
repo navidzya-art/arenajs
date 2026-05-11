@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena for the Gods</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="lobby-body">
+
+  <div class="lobby-bg">
+
+    <!-- Arena background art -->
+    <img src="art/lobby-arena.svg" style="
+      position:absolute; bottom:0; left:0; width:100%; height:65%;
+      object-fit:cover; object-position:bottom center;
+      opacity:0.5; pointer-events:none;
+      -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+      mask-image:linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+    " alt="" />
+
+    <!-- Torches -->
+    <div class="torch torch-left"></div>
+    <div class="torch torch-right"></div>
+
+    <!-- Title -->
+    <div class="title-block">
+      <div class="title-eyebrow">IELLO Digital · 2–4 Players</div>
+      <div class="title-main">Arena<br/>for the Gods</div>
+      <div class="title-sub">Enter the arena. Defy the immortals.</div>
+      <div class="title-ornament">
+        <div class="title-ornament-line"></div>
+        <div class="title-ornament-diamond"></div>
+        <div class="title-ornament-line right"></div>
+      </div>
+    </div>
+
+    <!-- Setup section -->
+    <div id="setup-section" style="position:relative;z-index:1;width:min(580px,92vw);animation:float-up 0.8s 0.15s ease both;">
+      <!-- Hero select -->
+      <div style="background:var(--bg-panel);border:1px solid var(--border-gold);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:12px;box-shadow:0 0 40px rgba(201,168,76,0.07),0 20px 50px rgba(0,0,0,0.5);">
+        <div class="pane-title" style="margin-bottom:12px;">Choose Your Hero</div>
+        <label class="lobby-label">Your Name</label>
+        <input type="text" id="input-name" class="input-field" placeholder="Chosen name…" maxlength="20" style="margin-bottom:12px;"/>
+        <label class="lobby-label">Select Hero</label>
+        <div class="hero-grid" id="hero-grid"></div>
+      </div>
+
+      <!-- Create / Join -->
+      <div class="lobby-card">
+        <div class="lobby-pane">
+          <div class="pane-title">⚔ Create Room</div>
+          <button id="btn-create" class="btn btn-primary">Create Room</button>
+          <div style="font-size:10px;color:var(--text-dim);letter-spacing:0.05em;text-align:center;">A room code will be generated</div>
+        </div>
+        <div class="lobby-divider"></div>
+        <div class="lobby-pane">
+          <div class="pane-title">◈ Join Room</div>
+          <label class="lobby-label">Room Code</label>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
+            <input type="text" id="input-code" class="input-field" placeholder="e.g. ZEUS4" maxlength="4" style="letter-spacing:0.2em;font-weight:600;flex:1;margin-bottom:0;"/>
+            <button onclick="pasteRoomCode()" title="Paste from clipboard" style="background:none;border:1px solid var(--border-gold);color:var(--gold);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px;white-space:nowrap;">📋 Paste</button>
+          </div>
+          <button id="btn-join" class="btn">Join Room</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Waiting room -->
+    <div class="hidden" id="waiting-section" style="
+      position:relative;z-index:1;width:min(420px,90vw);
+      background:var(--bg-panel);border:1px solid var(--border-gold);
+      border-radius:var(--radius-lg);padding:28px 28px;
+      box-shadow:0 0 40px rgba(201,168,76,0.08),0 20px 60px rgba(0,0,0,0.6);
+      animation:float-up 0.5s ease both;
+    ">
+      <div class="title-eyebrow" style="margin-bottom:6px;">Room Code</div>
+      <div style="display:flex;align-items:center;gap:10px;justify-content:center;">
+        <div class="room-code-display" id="room-code-display"></div>
+        <button id="btn-copy-code" onclick="copyRoomCode()" title="Copy room code" style="background:none;border:1px solid var(--border-gold);color:var(--gold);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px;">⧉ Copy</button>
+      </div>
+      <div class="gold-rule" style="margin:14px 0;"></div>
+      <div id="player-list" style="margin-bottom:14px;"></div>
+      <button id="btn-start" class="btn btn-primary" style="display:none">⚔ Start Game</button>
+      <p class="hint">Minimum 2 players · Hanya host yang bisa start</p>
+    </div>
+
+    <div id="error-box" class="error-box hidden" style="position:relative;z-index:1;width:min(400px,88vw);"></div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/lobby.js"></script>
+</body>
+</html>

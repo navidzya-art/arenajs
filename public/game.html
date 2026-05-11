@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena for the Gods</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="game-body">
+
+  <div class="game-layout">
+
+    <!-- Top bar -->
+    <div class="game-topbar">
+      <span id="phase-label" class="phase-badge">⚔ Arena</span>
+      <span class="room-code-label">Room <span id="topbar-room-code">—</span> <button onclick="navigator.clipboard.writeText(document.getElementById('topbar-room-code').textContent)" title="Copy room code" style="background:none;border:1px solid var(--border-gold);color:var(--gold);border-radius:4px;padding:1px 6px;cursor:pointer;font-size:11px;margin-left:4px;">⧉</button></span>
+      <span id="round-label" style="font-size:13px;color:var(--text-dim);letter-spacing:0.1em;"></span>
+      <span id="turn-label" style="margin-left:auto;font-family:var(--font-title);font-size:13px;letter-spacing:0.12em;color:var(--gold);"></span>
+    </div>
+
+    <!-- Left sidebar: Dice + Log -->
+    <aside class="sidebar left">
+      <div class="sidebar-title">Dice</div>
+      <button id="btn-roll" class="btn btn-primary" style="display:none;margin-bottom:10px;">🎲 Roll Dice</button>
+      <div id="dice-display"></div>
+      <div id="dice-others"></div>
+      <div style="flex:1;"></div>
+      <div id="game-log">
+        <ul id="log-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Center arena -->
+    <main class="arena-area">
+
+      <!-- Bidding overlay -->
+      <div id="bidding-overlay" class="hidden">
+        <div class="bid-timer-wrap">
+          <div class="bid-timer-label">— Time Remaining —</div>
+          <div class="bid-timer-row">
+            <div class="bid-timer-bar"><div id="bid-timer-bar-fill" style="width:100%"></div></div>
+            <span id="bid-timer-num" style="font-family:var(--font-title);font-size:16px;color:var(--gold);min-width:30px;">30</span>
+          </div>
+        </div>
+
+        <div id="bidding-cards-grid"></div>
+
+        <div id="bid-form" class="bid-form">
+          <div class="bid-hint">Klik kartu untuk memilih · Max HP: <strong id="bid-hp-max" style="color:var(--gold);">30</strong></div>
+          <div class="bid-controls">
+            <button class="bid-stepper" id="bid-minus">−</button>
+            <div id="bid-amount-display">0</div>
+            <button class="bid-stepper" id="bid-plus">+</button>
+          </div>
+          <div class="bid-submit-row">
+            <button id="btn-submit-bid" class="btn btn-primary" style="width:auto;padding:10px 28px;">Place Bid</button>
+            <button class="bid-pass-btn" id="btn-bid-pass">Pass</button>
+          </div>
+        </div>
+        <div id="bid-submitted-msg" class="bid-submitted hidden">
+          ✓ &nbsp;Bid dikirim — Menunggu pemain lain…
+        </div>
+      </div>
+
+      <!-- Game sections (placement & combat) -->
+      <div id="game-sections">
+        <div id="placement-banner" class="placement-banner hidden"></div>
+        <canvas id="arena-canvas"></canvas>
+        <div id="combat-card-bar" class="hidden"></div>
+      </div>
+
+    </main>
+
+    <!-- Right sidebar: self + enemies -->
+    <aside class="sidebar right">
+
+      <div class="sidebar-title">Your Hero</div>
+      <div class="self-hero-name" id="self-name">—</div>
+
+      <div class="stat-row">
+        <span>HP</span>
+        <strong id="self-hp">30</strong>
+      </div>
+      <div class="hp-bar-track">
+        <div class="hp-bar-fill hp-safe" id="self-hp-bar" style="width:100%"></div>
+      </div>
+
+      <div class="stat-row">
+        <span>🛡 Shield</span>
+        <strong id="self-shield" style="color:#4a9ae8;">0</strong>
+      </div>
+      <div class="stat-row">
+        <span>Exhaustion</span>
+        <strong id="self-exhaustion">0</strong>
+      </div>
+
+      <!-- Target panel -->
+      <div id="target-panel" class="target-panel hidden">
+        <div id="target-name" class="target-name">—</div>
+        <button id="btn-attack" class="btn btn-danger" disabled>⚔ Serang &nbsp;(2 Sword)</button>
+        <button id="btn-spell"  class="btn btn-spell"  disabled>✦ Spell &nbsp;(2 Spell)</button>
+      </div>
+
+      <!-- End turn -->
+      <div style="margin-top:10px;">
+        <button id="btn-end-turn" class="btn" style="display:none;">End Turn</button>
+      </div>
+
+      <!-- Other Warriors -->
+      <div class="sidebar-title" style="margin-top:16px;">Other Warriors</div>
+      <div id="enemy-list"></div>
+
+    </aside>
+
+  </div>
+
+  <!-- Card Detail Modal -->
+  <div id="card-detail-modal" class="card-detail-modal hidden">
+    <div class="card-detail-inner">
+      <div class="card-detail-header" id="card-detail-header">
+        <span id="card-detail-cat" style="font-family:var(--font-title);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-secondary);"></span>
+        <button onclick="hideCardDetail()" class="card-detail-close">✕</button>
+      </div>
+      <div class="card-detail-art">
+        <img id="card-detail-img" src="" alt="" />
+      </div>
+      <div class="card-detail-name" id="card-detail-name">—</div>
+      <div class="card-detail-skill" id="card-detail-skill">—</div>
+      <div class="card-detail-cost" id="card-detail-cost"></div>
+      <div class="card-detail-actions">
+        <button id="card-detail-use" class="btn btn-primary" onclick="useCardFromDetail()" style="display:none;width:auto;padding:8px 20px;">▶ Gunakan</button>
+        <button id="card-detail-cancel" class="btn btn-danger" onclick="cancelCardFromDetail()" style="display:none;width:auto;padding:8px 20px;">✕ Batal</button>
+        <button class="btn" onclick="hideCardDetail()" style="width:auto;padding:8px 20px;">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over overlay -->
+  <div id="gameover-overlay" class="hidden" style="
+    position:fixed;inset:0;z-index:100;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(10,8,6,0.92);
+    backdrop-filter:blur(4px);
+  ">
+    <div class="light-burst" style="
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      width:700px;height:700px;border-radius:50%;
+      background:radial-gradient(circle, rgba(201,168,76,0.09) 0%, transparent 60%);
+      pointer-events:none;animation:burst-pulse 4s ease-in-out infinite;
+    "></div>
+    <img id="gameover-art" src="art/gameover-victory.svg" style="
+      width:200px;height:200px;object-fit:contain;
+      position:relative;z-index:1;margin-bottom:16px;
+      animation:float-up 0.5s ease both;
+    " alt="" />
+    <div class="result-word" id="gameover-word">Victory</div>
+    <div id="gameover-sub" style="
+      font-family:var(--font-flavor);font-style:italic;
+      font-size:15px;color:var(--text-secondary);
+      margin-top:8px;position:relative;z-index:1;
+      animation:float-up 0.6s 0.15s ease both;
+    "></div>
+    <div class="gameover-btn-row" style="position:relative;z-index:1;margin-top:28px;">
+      <button class="btn btn-primary" onclick="window.location.href='/'">⚔ Back to Lobby</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/socket.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="ebg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#28200a"></stop>
+      <stop offset="100%" stop-color="#100e04"></stop>
+    </radialGradient>
+    <radialGradient id="eglow" cx="50%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.35"></stop>
+      <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"></stop>
+    </radialGradient>
+    <clipPath id="ecirc"><circle cx="50" cy="50" r="50"></circle></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#ebg)"></circle>
+  <circle cx="50" cy="40" r="38" fill="url(#eglow)"></circle>
+
+  
+  <path d="M18,100 Q22,72 50,68 Q78,72 82,100 Z" fill="#2a2010"></path>
+  
+  <path d="M38,68 Q50,74 62,68" fill="none" stroke="#C9A84C" stroke-width="1.5"></path>
+  <circle cx="50" cy="71" r="2" fill="#C9A84C"></circle>
+  <circle cx="42" cy="69" r="1.5" fill="#C9A84C"></circle>
+  <circle cx="58" cy="69" r="1.5" fill="#C9A84C"></circle>
+
+  
+  <rect x="44" y="58" width="12" height="12" rx="1" fill="#c0906a"></rect>
+
+  
+  <ellipse cx="50" cy="50" rx="16" ry="18" fill="#c0906a"></ellipse>
+
+  
+  
+  <path d="M32,42 L30,70 Q32,72 36,70 L38,50 Q38,36 50,34 Q62,36 62,50 L64,70 Q68,72 70,70 L68,42 Q62,20 50,20 Q38,20 32,42 Z" fill="#C9A84C"></path>
+  
+  <line x1="33" y1="48" x2="38" y2="50" stroke="#8a6020" stroke-width="1" opacity="0.6"></line>
+  <line x1="32" y1="54" x2="37" y2="56" stroke="#8a6020" stroke-width="1" opacity="0.6"></line>
+  <line x1="31" y1="60" x2="36" y2="61" stroke="#8a6020" stroke-width="1" opacity="0.6"></line>
+  <line x1="62" y1="50" x2="67" y2="48" stroke="#8a6020" stroke-width="1" opacity="0.6"></line>
+  <line x1="63" y1="56" x2="68" y2="54" stroke="#8a6020" stroke-width="1" opacity="0.6"></line>
+  <line x1="64" y1="61" x2="69" y2="60" stroke="#8a6020" stroke-width="1" opacity="0.6"></line>
+  
+  <rect x="36" y="33" width="28" height="6" rx="1" fill="#8a6020"></rect>
+  
+  <path d="M48,33 Q50,26 52,33" fill="#3a8030" stroke="#C9A84C" stroke-width="0.5"></path>
+  <circle cx="50" cy="26" r="3" fill="#3a8030" stroke="#C9A84C" stroke-width="0.5"></circle>
+
+  
+  <ellipse cx="42" cy="50" rx="4.5" ry="3" fill="white"></ellipse>
+  <ellipse cx="58" cy="50" rx="4.5" ry="3" fill="white"></ellipse>
+  <circle cx="42" cy="50" r="2.2" fill="#3a2000"></circle>
+  <circle cx="58" cy="50" r="2.2" fill="#3a2000"></circle>
+  
+  <line x1="37" y1="50" x2="34" y2="50" stroke="#1a1008" stroke-width="1.5"></line>
+  <line x1="63" y1="50" x2="66" y2="50" stroke="#1a1008" stroke-width="1.5"></line>
+
+  
+  <path d="M48,54 Q50,58 52,54" fill="none" stroke="#a07850" stroke-width="1"></path>
+
+  
+  <circle cx="50" cy="50" r="50" fill="none" stroke="#C9A84C" stroke-width="2" clip-path="url(#ecirc)"></circle>
+</svg>

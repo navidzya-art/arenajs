@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130">
+  <defs>
+    <radialGradient id="wbg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2a1208"></stop>
+      <stop offset="100%" stop-color="#0a0806"></stop>
+    </radialGradient>
+    <radialGradient id="wglow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#c0392b" stop-opacity="0.35"></stop>
+      <stop offset="100%" stop-color="#c0392b" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="wsteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8c870"></stop>
+      <stop offset="50%" stop-color="#C9A84C"></stop>
+      <stop offset="100%" stop-color="#8a6030"></stop>
+    </linearGradient>
+    <filter id="wblur"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+  </defs>
+
+  <rect width="220" height="130" fill="url(#wbg)"></rect>
+  <ellipse cx="110" cy="55" rx="75" ry="48" fill="url(#wglow)" filter="url(#wblur)"></ellipse>
+
+  
+  <line x1="0" y1="110" x2="220" y2="110" stroke="#C9A84C" stroke-width="0.3" opacity="0.15"></line>
+  <line x1="0" y1="120" x2="220" y2="120" stroke="#C9A84C" stroke-width="0.3" opacity="0.1"></line>
+
+  
+  <rect x="72" y="22" width="76" height="44" rx="4" fill="#1e1208" stroke="url(#wsteel)" stroke-width="1.8"></rect>
+  
+  <rect x="76" y="26" width="68" height="36" rx="2" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"></rect>
+  
+  <line x1="73" y1="44" x2="147" y2="44" stroke="#C9A84C" stroke-width="0.5" opacity="0.25"></line>
+  
+  <line x1="110" y1="30" x2="110" y2="58" stroke="#e8c870" stroke-width="2" opacity="0.7"></line>
+  <line x1="110" y1="38" x2="126" y2="44" stroke="#e8c870" stroke-width="1.5" opacity="0.7"></line>
+  <line x1="110" y1="50" x2="126" y2="44" stroke="#e8c870" stroke-width="1.5" opacity="0.7"></line>
+
+  
+  <rect x="103" y="66" width="14" height="52" rx="3" fill="#1a1008" stroke="url(#wsteel)" stroke-width="1.5"></rect>
+  
+  <line x1="104" y1="73" x2="116" y2="73" stroke="#C9A84C" stroke-width="1" opacity="0.5"></line>
+  <line x1="104" y1="79" x2="116" y2="79" stroke="#C9A84C" stroke-width="1" opacity="0.5"></line>
+  <line x1="104" y1="85" x2="116" y2="85" stroke="#C9A84C" stroke-width="1" opacity="0.5"></line>
+  <line x1="104" y1="91" x2="116" y2="91" stroke="#C9A84C" stroke-width="1" opacity="0.5"></line>
+  <line x1="104" y1="97" x2="116" y2="97" stroke="#C9A84C" stroke-width="1" opacity="0.5"></line>
+  <line x1="104" y1="103" x2="116" y2="103" stroke="#C9A84C" stroke-width="1" opacity="0.5"></line>
+  
+  <ellipse cx="110" cy="116" rx="9" ry="5" fill="#1a1008" stroke="#C9A84C" stroke-width="1.2"></ellipse>
+
+  
+  <polyline points="45,8 52,30 46,30 56,54" fill="none" stroke="#e8c870" stroke-width="1.5" opacity="0.6" stroke-linecap="round"></polyline>
+  <polyline points="175,8 168,30 174,30 164,54" fill="none" stroke="#e8c870" stroke-width="1.5" opacity="0.6" stroke-linecap="round"></polyline>
+  
+  <polyline points="30,40 35,52 31,52 37,64" fill="none" stroke="#e8c870" stroke-width="1" opacity="0.35" stroke-linecap="round"></polyline>
+  <polyline points="190,40 185,52 189,52 183,64" fill="none" stroke="#e8c870" stroke-width="1" opacity="0.35" stroke-linecap="round"></polyline>
+
+  
+  <rect x="4" y="4" width="18" height="18" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"></rect>
+  <line x1="4" y1="13" x2="22" y2="13" stroke="#C9A84C" stroke-width="0.4" opacity="0.2"></line>
+  <rect x="198" y="4" width="18" height="18" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"></rect>
+  <rect x="4" y="108" width="18" height="18" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"></rect>
+  <rect x="198" y="108" width="18" height="18" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"></rect>
+</svg>

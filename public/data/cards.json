@@ -1,0 +1,47 @@
+{
+  "cards": [
+    { "name": "Iron Cleaver",      "category": "weapon", "cost": ["sword", "sword"],                   "skill": "Attack adjacent target for 2 HP." },
+    { "name": "Venom Fang",        "category": "weapon", "cost": ["sword", "move"],                    "skill": "Attack adjacent target for 1 HP. Inflict 1 Exhaust." },
+    { "name": "Chain Blade",       "category": "weapon", "cost": ["sword", "sword", "shield"],         "skill": "Attack adjacent target for 1 HP. All players adjacent to target take 1 damage." },
+    { "name": "Longbow of Echoes", "category": "weapon", "cost": ["sword", "move", "move"],            "skill": "Ranged attack for 1 HP. Push target 1 tile." },
+    { "name": "Execution Edge",    "category": "weapon", "cost": ["sword", "shield", "spell"],         "skill": "Attack adjacent target for 2 HP. Inflict 1 Exhaust." },
+    { "name": "Storm Reaver",      "category": "weapon", "cost": ["sword", "spell", "spell"],          "skill": "All players take 1 damage." },
+    { "name": "Piercing Pike",     "category": "weapon", "cost": ["sword", "move"],                    "skill": "Attack in a straight line for 1 HP." },
+    { "name": "Crushing Maul",     "category": "weapon", "cost": ["sword", "shield"],                  "skill": "Attack adjacent target for 2 HP. Push target 1 tile." },
+    { "name": "Twin Strikers",     "category": "weapon", "cost": ["sword", "sword", "move"],           "skill": "Attack adjacent target twice for 1 HP each." },
+    { "name": "Doom Blade",        "category": "weapon", "cost": ["sword", "spell", "shield"],         "skill": "Attack adjacent target for 2 HP. All adjacent players take 1 damage." },
+
+    { "name": "Swift Panther",     "category": "pet",    "cost": ["move", "move"],                     "skill": "Move up to 3 tiles." },
+    { "name": "Ironback Rhino",    "category": "pet",    "cost": ["move", "move", "sword"],             "skill": "Move 2 tiles. Push target up to 2 tiles." },
+    { "name": "Guardian Spirit",   "category": "pet",    "cost": ["move", "shield"],                   "skill": "Gain 1 Shield. Move 1 tile." },
+    { "name": "Wind Serpent",      "category": "pet",    "cost": ["move", "move", "spell"],             "skill": "Move 3 tiles. Push target 1 tile." },
+    { "name": "Stone Golem",       "category": "pet",    "cost": ["move", "shield", "shield"],          "skill": "Gain 2 Shield." },
+    { "name": "Trickster Monkey",  "category": "pet",    "cost": ["move", "spell"],                    "skill": "Move 2 tiles. Reroll 1 die." },
+    { "name": "Battle Hound",      "category": "pet",    "cost": ["move", "sword"],                    "skill": "Move 2 tiles. Attack adjacent target for 1 HP." },
+    { "name": "Sky Drake",         "category": "pet",    "cost": ["move", "move", "spell"],             "skill": "Move 3 tiles. Swap position with a target." },
+    { "name": "Shell Guardian",    "category": "pet",    "cost": ["move", "shield"],                   "skill": "Gain 1 Shield. Push target 1 tile." },
+    { "name": "Feral Charger",     "category": "pet",    "cost": ["move", "move", "sword"],             "skill": "Move 3 tiles. Attack for 1 HP." },
+
+    { "name": "Holy Barrier",      "category": "armor",  "cost": ["shield", "shield"],                 "skill": "Gain 2 Shield." },
+    { "name": "Lifeblood Plate",   "category": "armor",  "cost": ["shield", "spell"],                  "skill": "Gain 1 HP and 1 Shield." },
+    { "name": "Reflective Shell",  "category": "armor",  "cost": ["shield", "sword"],                  "skill": "Gain 1 Shield. Reflect 1 damage when attacked." },
+    { "name": "Eternal Core",      "category": "armor",  "cost": ["shield", "spell", "spell"],          "skill": "Gain 2 HP." },
+    { "name": "Phantom Guard",     "category": "armor",  "cost": ["shield", "move", "spell"],           "skill": "Gain 1 Shield. Swap position with target." },
+    { "name": "Iron Fortress",     "category": "armor",  "cost": ["shield", "shield", "shield"],        "skill": "Gain 3 Shield." },
+    { "name": "Regen Armor",       "category": "armor",  "cost": ["shield", "move"],                   "skill": "Gain 1 HP. Move 1 tile." },
+    { "name": "Spiked Barrier",    "category": "armor",  "cost": ["shield", "sword"],                  "skill": "Gain 1 Shield. Deal 1 damage to attacker." },
+    { "name": "Divine Shell",      "category": "armor",  "cost": ["shield", "spell", "spell"],          "skill": "Gain 2 HP and 1 Shield." },
+    { "name": "Guardian Core",     "category": "armor",  "cost": ["shield", "shield", "spell"],         "skill": "Gain 2 Shield. Reroll 1 die." },
+
+    { "name": "Chaos Rewrite",     "category": "spell",  "cost": ["spell", "spell"],                   "skill": "Reroll all dice once." },
+    { "name": "Soul Exchange",     "category": "spell",  "cost": ["spell", "move"],                    "skill": "Swap position with target." },
+    { "name": "Divine Heal",       "category": "spell",  "cost": ["spell", "spell", "shield"],          "skill": "Gain 2 HP." },
+    { "name": "Cataclysm Pulse",   "category": "spell",  "cost": ["spell", "spell", "sword"],           "skill": "All players take 1 damage." },
+    { "name": "Fate Twist",        "category": "spell",  "cost": ["spell", "move", "shield"],           "skill": "Reroll 1 die. Gain 1 HP." },
+    { "name": "Dimensional Break", "category": "spell",  "cost": ["spell", "spell", "move"],            "skill": "Swap position. All adjacent players take 1 damage." },
+    { "name": "Second Chance",     "category": "spell",  "cost": ["spell", "spell"],                   "skill": "Reroll 1 die. Gain 1 HP." },
+    { "name": "Blink Step",        "category": "spell",  "cost": ["spell", "move"],                    "skill": "Move up to 3 tiles." },
+    { "name": "Life Surge",        "category": "spell",  "cost": ["spell", "shield"],                  "skill": "Gain 1 HP and 1 Shield." },
+    { "name": "Rift Collapse",     "category": "spell",  "cost": ["spell", "spell", "spell"],           "skill": "All players take 1 damage. Reroll all dice." }
+  ]
+}
