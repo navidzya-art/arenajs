@@ -3,3 +3,5 @@ tmp/
 .playwright-mcp/
 *.log
 .env
+.claude/
+.mcp.json
