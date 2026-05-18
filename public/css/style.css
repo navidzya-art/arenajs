@@ -397,68 +397,231 @@ html, body {
 .hint { font-size: 11px; color: var(--text-dim); margin-top: 8px; text-align: center; letter-spacing: 0.05em; }
 
 /* ============================================
-   GAME PAGE — Layout
+   GAME PAGE — Layout (3-col + top strip + card rail)
    ============================================ */
 .game-body { overflow: hidden; height: 100%; }
 
 .game-layout {
   display: grid;
-  grid-template-rows: 44px 1fr;
-  grid-template-columns: 200px 1fr 240px;
-  height: 100%;
+  grid-template-columns: 234px 1fr 234px;
+  grid-template-rows: 56px 1fr 218px;
+  grid-template-areas:
+    "topbar topbar topbar"
+    "left   board  right"
+    "cards  cards  cards";
+  height: 100vh;
+  gap: 10px;
+  padding: 10px;
 }
 
+/* ===== Phase strip (top bar) ===== */
 .game-topbar {
-  grid-column: 1 / -1;
+  grid-area: topbar;
   background: linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-surface) 100%);
-  border-bottom: 1px solid var(--border-gold);
+  border: 1px solid var(--border-stone);
+  border-bottom-color: var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  gap: 16px;
+  padding: 0 24px;
+  gap: 14px;
+  position: relative;
 }
+/* Nail-head rivets at ends */
+.game-topbar::before, .game-topbar::after {
+  content: '';
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--border-gold), var(--bg-deep));
+  border: 1px solid var(--border-stone);
+}
+.game-topbar::before { left: 8px; }
+.game-topbar::after  { right: 8px; }
 
-.sidebar {
-  background: var(--bg-surface);
-  border-color: var(--border-stone);
+/* Phase nodes */
+.phase-track-nodes {
+  display: flex;
+  align-items: center;
+}
+.phase-node {
+  font-family: var(--font-title);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  opacity: 0.45;
+  transition: all 0.3s ease;
+}
+.phase-node.active {
+  color: var(--gold);
+  border-color: var(--border-gold);
+  background: rgba(201,168,76,0.08);
+  box-shadow: 0 0 14px rgba(201,168,76,0.2);
+  opacity: 1;
+}
+.phase-node.done {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+.phase-arrow {
+  width: 22px; height: 1px;
+  background: linear-gradient(90deg, var(--border-stone) 40%, transparent);
+}
+.room-tag {
+  font-family: var(--font-title);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border: 1px dashed var(--border-stone);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  flex-shrink: 0;
+}
+.room-tag b { color: var(--text-primary); font-size: 11px; letter-spacing: 0.25em; }
+
+/* ===== Player Mats (left & right) ===== */
+.mat {
+  background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-panel) 100%);
+  border: 1px solid var(--border-stone);
+  border-top: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel), inset 0 1px 0 rgba(201,168,76,0.06);
   padding: 14px;
   overflow-y: auto;
-}
-.sidebar.left {
-  border-right: 1px solid var(--border-stone);
   display: flex;
   flex-direction: column;
-}
-.sidebar.right { border-left:  1px solid var(--border-stone); }
-.sidebar-title {
-  font-family: var(--font-title);
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-stone);
-  margin-bottom: 12px;
-}
-
-/* Arena area */
-.arena-area {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-deep);
-  overflow: hidden;
-  padding: 10px;
   gap: 8px;
+  position: relative;
+  color: var(--text-primary);
+}
+.mat.left  { grid-area: left; }
+.mat.right { grid-area: right; }
+/* Corner bracket ornaments */
+.mat::before, .mat::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border: 1px solid var(--border-gold);
+  opacity: 0.3;
+  pointer-events: none;
+}
+.mat::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.mat::after  { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+.mat::-webkit-scrollbar { width: 3px; }
+.mat::-webkit-scrollbar-track { background: transparent; }
+.mat::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 2px; }
+
+.mat-section-label {
+  font-family: var(--font-title);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border-stone);
+  border-bottom: 1px solid var(--border-stone);
+  padding: 3px 0;
+  text-align: center;
+  flex-shrink: 0;
+}
+.mat-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-gold) 30%, var(--border-gold) 70%, transparent);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.mat-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.mat-label { font-size: 11px; }
+.mat-val-lg {
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-/* ===== Bidding overlay ===== */
+/* Hero medallion on left mat */
+.hero-medallion {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  margin: 4px auto 0;
+  background: radial-gradient(circle at 35% 30%, rgba(201,168,76,0.2) 0%, var(--bg-deep) 70%);
+  border: 2px solid var(--border-gold);
+  padding: 3px;
+  box-shadow: 0 0 24px rgba(201,168,76,0.12), inset 0 0 14px rgba(0,0,0,0.6);
+  flex-shrink: 0;
+}
+.hero-medallion-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--bg-surface), var(--bg-deep));
+  border: 1px solid var(--border-stone);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  overflow: hidden;
+}
+.hero-name-label {
+  font-family: var(--font-title);
+  font-size: 12px;
+  color: var(--gold-light);
+  text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* ===== Board frame (center) ===== */
+.board-frame {
+  grid-area: board;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-void);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-gold);
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,0.8),
+    0 0 40px rgba(0,0,0,0.5),
+    0 0 20px rgba(201,168,76,0.05);
+  position: relative;
+  overflow: hidden;
+}
+/* Corner ornament SVGs */
+.frame-corner {
+  position: absolute;
+  width: 28px; height: 28px;
+  pointer-events: none;
+}
+.frame-corner.tl { top: 6px; left: 6px; }
+.frame-corner.tr { top: 6px; right: 6px; }
+.frame-corner.bl { bottom: 6px; left: 6px; }
+.frame-corner.br { bottom: 6px; right: 6px; }
+
+/* ===== Bidding overlay (absolute inside board-frame) ===== */
 #bidding-overlay {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  height: 100%;
   overflow-y: auto;
-  padding: 4px;
+  padding: 16px;
+  background: rgba(10,8,6,0.95);
+  z-index: 10;
+  border-radius: calc(var(--radius-md) - 2px);
 }
 
 .bid-timer-wrap { text-align: center; }
@@ -627,46 +790,79 @@ html, body {
   text-transform: uppercase;
 }
 
+/* ===== Game sections (inside board-frame) ===== */
+#game-sections {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 8px;
+  padding: 8px;
+}
+
 /* ===== Canvas ===== */
 #arena-canvas {
-  border: 1px solid var(--border-gold);
+  border: 1px solid rgba(201,168,76,0.3);
   border-radius: var(--radius-sm);
   background: var(--bg-void);
   display: block;
   max-width: 100%;
+  max-height: 100%;
   box-shadow: 0 0 40px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,0,0,0.4);
 }
 
-/* ===== Game log — now in left sidebar ===== */
-#game-log {
-  background: var(--bg-panel);
+/* ===== Card Rail (bottom strip) ===== */
+.card-rail {
+  grid-area: cards;
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-mid) 100%);
   border: 1px solid var(--border-stone);
   border-top: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 4px 16px rgba(0,0,0,0.5), var(--shadow-panel);
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: auto;
+  position: relative;
+}
+.card-rail::before, .card-rail::after {
+  content: '';
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--bg-raised), var(--bg-void));
+  border: 1px solid var(--border-stone);
+  box-shadow: inset 0 -1px 2px rgba(0,0,0,0.6);
+}
+.card-rail::before { left: 10px; }
+.card-rail::after  { right: 10px; }
+
+/* ===== Game log (inside left mat) ===== */
+#game-log {
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--border-stone);
+  border-top: 1px solid rgba(201,168,76,0.2);
   border-radius: var(--radius-sm);
-  padding: 8px 10px;
+  padding: 6px 8px;
   overflow-y: auto;
-  max-height: 200px;
-  min-height: 50px;
+  max-height: 160px;
+  min-height: 40px;
+  flex-shrink: 0;
 }
 #log-list { list-style: none; }
 #log-list li {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-dim);
-  padding: 3px 0;
-  border-bottom: 1px solid rgba(58,50,40,0.5);
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(58,50,40,0.4);
   letter-spacing: 0.02em;
   line-height: 1.4;
 }
 #log-list li:first-child { color: var(--text-secondary); }
 
-/* ===== Right sidebar — Self Info ===== */
-.self-hero-name {
-  font-family: var(--font-title);
-  font-size: 17px;
-  color: var(--gold-light);
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
-}
+/* ===== Stat rows (shared) ===== */
 .stat-row {
   display: flex; align-items: center; justify-content: space-between;
   font-size: 13px; color: var(--text-secondary);
@@ -820,47 +1016,54 @@ html, body {
   letter-spacing: 2px; margin-top: 3px;
 }
 
-/* ===== Combat Card Bar ===== */
+/* ===== Combat Card Bar (inside card-rail) ===== */
 #combat-card-bar {
   display: flex;
-  gap: 12px;
+  gap: 10px;
+  align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  overflow-x: auto;
-  padding: 4px 4px 8px;
 }
+
+/* ===== Combat Cards (portrait, sized for the rail) ===== */
 .combat-card {
-  background: linear-gradient(180deg, var(--bg-raised) 0%, var(--bg-panel) 100%);
-  border: 1px solid var(--border-stone);
-  border-radius: var(--radius-md);
-  width: 300px;
+  width: 170px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-stone);
+  background: linear-gradient(180deg, var(--bg-raised) 0%, var(--bg-panel) 100%);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(.4,1.4,.5,1), box-shadow 0.18s, border-color 0.15s;
+  overflow: hidden;
+  position: relative;
 }
-.combat-card { cursor: pointer; }
-.combat-card:hover { border-color: var(--border-gold); }
+.combat-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--border-gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.7), 0 0 22px rgba(201,168,76,0.25);
+  z-index: 5;
+}
 .combat-card.combat-card-pending {
   border-color: var(--gold);
   box-shadow: 0 0 0 2px var(--gold), 0 0 20px rgba(201,168,76,0.5);
   animation: pulse-gold 0.9s ease-in-out infinite;
-  filter: brightness(1.5) saturate(1.6);
+  filter: brightness(1.4) saturate(1.5);
 }
-.combat-card.combat-card-empty { opacity: 0.3; pointer-events: none; }
+.combat-card.combat-card-empty { opacity: 0.25; pointer-events: none; }
 .combat-card.combat-card-can-use {
-  border-color: var(--gold);
-  box-shadow: 0 0 12px rgba(201,168,76,0.3);
-  filter: brightness(1.3) saturate(1.4);
+  border-color: var(--border-gold);
+  box-shadow: 0 0 12px rgba(201,168,76,0.25);
+  filter: brightness(1.2) saturate(1.3);
 }
 .combat-card-art {
   width: 100%;
-  height: 160px;
+  height: 98px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 .combat-card-art img {
   width: 100%;
@@ -868,39 +1071,44 @@ html, body {
   object-fit: cover;
 }
 .combat-card-header {
-  padding: 8px 14px;
+  padding: 6px 10px 5px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid var(--border-stone);
 }
 .combat-card-cat {
   font-family: var(--font-title);
-  font-size: 12px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-dim);
 }
-.combat-card-cost { display: flex; gap: 5px; }
-.combat-card-cost .die { font-size: 14px; padding: 4px 8px; }
-.combat-card-body { padding: 10px 14px 12px; flex: 1; }
+.combat-card-cost { display: flex; gap: 3px; }
+.combat-card-cost .die { font-size: 11px; padding: 2px 5px; }
+.combat-card-body { padding: 7px 10px 9px; flex: 1; }
 .combat-card-name {
   font-family: var(--font-title);
-  font-size: 16px;
+  font-size: 13px;
   color: var(--gold);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   line-height: 1.2;
 }
 .combat-card-skill {
-  font-size: 13px;
+  font-size: 11px;
   color: var(--text-dim);
-  line-height: 1.5;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .combat-card-use {
-  font-family: var(--font-title); font-size: 10px; letter-spacing: 0.1em;
+  font-family: var(--font-title); font-size: 9px; letter-spacing: 0.1em;
   background: linear-gradient(180deg, #2a2010 0%, #1a1208 100%);
   border: none; border-top: 1px solid var(--border-gold);
   color: var(--gold); cursor: pointer; width: 100%;
-  padding: 5px 0; border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 4px 0; border-radius: 0 0 var(--radius-md) var(--radius-md);
   text-transform: uppercase;
   transition: background 0.15s;
 }
