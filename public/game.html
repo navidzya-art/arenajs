@@ -169,6 +169,21 @@
     </div>
   </div>
 
+  <!-- Reconnecting overlay -->
+  <div id="reconnect-overlay" class="hidden" style="
+    position:fixed;inset:0;z-index:200;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(10,8,6,0.88);backdrop-filter:blur(4px);
+  ">
+    <div style="font-family:var(--font-title);font-size:13px;letter-spacing:0.25em;color:var(--gold);margin-bottom:12px;">RECONNECTING</div>
+    <div style="display:flex;gap:6px;">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--gold);animation:reconnect-dot 1.2s 0s infinite;"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--gold);animation:reconnect-dot 1.2s 0.4s infinite;"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--gold);animation:reconnect-dot 1.2s 0.8s infinite;"></span>
+    </div>
+    <div style="font-family:var(--font-body);font-size:12px;color:var(--text-dim);margin-top:14px;">Koneksi terputus — mencoba kembali…</div>
+  </div>
+
   <!-- Game Over overlay -->
   <div id="gameover-overlay" class="hidden" style="
     position:fixed;inset:0;z-index:100;

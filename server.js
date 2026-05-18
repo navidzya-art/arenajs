@@ -187,7 +187,7 @@ function startBiddingRound(code, options) {
   } else {
     const cat = BID_CATEGORIES[state.bidding.categoryIndex];
     const pool = ALL_CARDS.filter(c => c.category === cat);
-    cards = shuffleArray([...pool]).slice(0, Math.min(5, pool.length));
+    cards = shuffleArray([...pool]).slice(0, Math.min(6, pool.length));
   }
 
   state.bidding.currentCards = cards;
@@ -574,7 +574,7 @@ io.on('connection', (socket) => {
     if (!room) { socket.emit('error_msg', 'Room tidak ditemukan.'); return; }
 
     const players = Object.values(room.gameState.players);
-    if (players.length >= 4) { socket.emit('error_msg', 'Room penuh (maks 4 pemain).'); return; }
+    if (players.length >= 6) { socket.emit('error_msg', 'Room penuh (maks 6 pemain).'); return; }
     if (room.gameState.phase !== 'lobby') { socket.emit('error_msg', 'Game sudah dimulai.'); return; }
 
     const player = makePlayer(socket.id, name, hero);
@@ -947,7 +947,7 @@ io.on('connection', (socket) => {
             else broadcastRoom(code);
           }
         }
-      }, 15000);
+      }, 30000);
       disconnectTimers.set(socket.id, timer);
       return;
     }

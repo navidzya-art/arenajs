@@ -12,7 +12,14 @@ if (!savedPlayerId || !savedRoomCode) {
 State.playerId = savedPlayerId;
 State.roomCode = savedRoomCode;
 
+socket.on('disconnect', () => {
+  const el = document.getElementById('reconnect-overlay');
+  if (el) { el.classList.remove('hidden'); el.style.display = 'flex'; }
+});
+
 socket.on('connect', () => {
+  const el = document.getElementById('reconnect-overlay');
+  if (el) { el.classList.add('hidden'); el.style.display = ''; }
   socket.emit('rejoin_room', {
     code: sessionStorage.getItem('roomCode') || savedRoomCode,
     oldPlayerId: sessionStorage.getItem('playerId') || savedPlayerId
